@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" width="760" height="248" role="img" aria-label="Where the work went. Commits by repo: AccountableAI 70, AccessLens 45, GTMPRO 32, neetcode-submissions 26, Voed 11, CS4530_u1529771 10. Languages: Python 43%, TypeScript 19%, HTML 17%, Kotlin 7%, Java 5%, Other 8%.">
+<defs><style>.bg { fill: #16181c;  }.title { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 18px; }.meta { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.kpi { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 30px; }.kpi-l { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.sub { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }.tick { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }.val { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.lab { fill: #e8e4da; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }.grid { stroke: #30333a; }.rule { stroke: #30333a; }.bar { fill: #e2574c;  }.track { fill: #20232a; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.title { fill: #17181a; }.meta { fill: #66686d; }.kpi { fill: #17181a; }.kpi-l { fill: #66686d; }.sub { fill: #4c4d50; }.tick { fill: #66686d; }.val { fill: #17181a; }.lab { fill: #17181a; }.grid { stroke: #d5d0c6; }.rule { stroke: #d5d0c6; }.bar { fill: #b3332b; }.track { fill: #e2ded5; }}</style></defs>
+<rect width="760" height="248" rx="12" class="bg"/>
+<text x="34" y="36" class="title">Where the work went</text>
+<text x="726" y="36" text-anchor="end" class="meta">public repos only</text>
+<text x="34" y="66" class="sub">commits by repo, last year</text>
+<text x="34" y="97" class="lab">AccountableAI</text>
+<path d="M166,88 H310 Q314,88 314,92 V94 Q314,98 310,98 H166 Z" class="track"/>
+<path d="M166,88 H310 Q314,88 314,92 V94 Q314,98 310,98 H166 Z" class="bar"><title>AccountableAI: 70</title></path>
+<text x="360" y="97" text-anchor="end" class="val">70</text>
+<text x="34" y="125" class="lab">AccessLens</text>
+<path d="M166,116 H310 Q314,116 314,120 V122 Q314,126 310,126 H166 Z" class="track"/>
+<path d="M166,116 H257.1 Q261.1,116 261.1,120 V122 Q261.1,126 257.1,126 H166 Z" class="bar"><title>AccessLens: 45</title></path>
+<text x="360" y="125" text-anchor="end" class="val">45</text>
+<text x="34" y="153" class="lab">GTMPRO</text>
+<path d="M166,144 H310 Q314,144 314,148 V150 Q314,154 310,154 H166 Z" class="track"/>
+<path d="M166,144 H229.7 Q233.7,144 233.7,148 V150 Q233.7,154 229.7,154 H166 Z" class="bar"><title>GTMPRO: 32</title></path>
+<text x="360" y="153" text-anchor="end" class="val">32</text>
+<text x="34" y="181" class="lab">neetcode-submiss…</text>
+<path d="M166,172 H310 Q314,172 314,176 V178 Q314,182 310,182 H166 Z" class="track"/>
+<path d="M166,172 H217 Q221,172 221,176 V178 Q221,182 217,182 H166 Z" class="bar"><title>neetcode-submiss…: 26</title></path>
+<text x="360" y="181" text-anchor="end" class="val">26</text>
+<text x="34" y="209" class="lab">Voed</text>
+<path d="M166,200 H310 Q314,200 314,204 V206 Q314,210 310,210 H166 Z" class="track"/>
+<path d="M166,200 H185.3 Q189.3,200 189.3,204 V206 Q189.3,210 185.3,210 H166 Z" class="bar"><title>Voed: 11</title></path>
+<text x="360" y="209" text-anchor="end" class="val">11</text>
+<text x="34" y="237" class="lab">CS4530_u1529771</text>
+<path d="M166,228 H310 Q314,228 314,232 V234 Q314,238 310,238 H166 Z" class="track"/>
+<path d="M166,228 H183.1 Q187.1,228 187.1,232 V234 Q187.1,238 183.1,238 H166 Z" class="bar"><title>CS4530_u1529771: 10</title></path>
+<text x="360" y="237" text-anchor="end" class="val">10</text>
+<text x="400" y="66" class="sub">languages by code size</text>
+<text x="400" y="97" class="lab">Python</text>
+<path d="M532,88 H676 Q680,88 680,92 V94 Q680,98 676,98 H532 Z" class="track"/>
+<path d="M532,88 H676 Q680,88 680,92 V94 Q680,98 676,98 H532 Z" class="bar"><title>Python: 43%</title></path>
+<text x="726" y="97" text-anchor="end" class="val">43%</text>
+<text x="400" y="125" class="lab">TypeScript</text>
+<path d="M532,116 H676 Q680,116 680,120 V122 Q680,126 676,126 H532 Z" class="track"/>
+<path d="M532,116 H594.4 Q598.4,116 598.4,120 V122 Q598.4,126 594.4,126 H532 Z" class="bar"><title>TypeScript: 19%</title></path>
+<text x="726" y="125" text-anchor="end" class="val">19%</text>
+<text x="400" y="153" class="lab">HTML</text>
+<path d="M532,144 H676 Q680,144 680,148 V150 Q680,154 676,154 H532 Z" class="track"/>
+<path d="M532,144 H587.2 Q591.2,144 591.2,148 V150 Q591.2,154 587.2,154 H532 Z" class="bar"><title>HTML: 17%</title></path>
+<text x="726" y="153" text-anchor="end" class="val">17%</text>
+<text x="400" y="181" class="lab">Kotlin</text>
+<path d="M532,172 H676 Q680,172 680,176 V178 Q680,182 676,182 H532 Z" class="track"/>
+<path d="M532,172 H552.3 Q556.3,172 556.3,176 V178 Q556.3,182 552.3,182 H532 Z" class="bar"><title>Kotlin: 7%</title></path>
+<text x="726" y="181" text-anchor="end" class="val">7%</text>
+<text x="400" y="209" class="lab">Java</text>
+<path d="M532,200 H676 Q680,200 680,204 V206 Q680,210 676,210 H532 Z" class="track"/>
+<path d="M532,200 H546.2 Q550.2,200 550.2,204 V206 Q550.2,210 546.2,210 H532 Z" class="bar"><title>Java: 5%</title></path>
+<text x="726" y="209" text-anchor="end" class="val">5%</text>
+<text x="400" y="237" class="lab">Other</text>
+<path d="M532,228 H676 Q680,228 680,232 V234 Q680,238 676,238 H532 Z" class="track"/>
+<path d="M532,228 H555.6 Q559.6,228 559.6,232 V234 Q559.6,238 555.6,238 H532 Z" class="bar"><title>Other: 8%</title></path>
+<text x="726" y="237" text-anchor="end" class="val">8%</text>
+</svg>

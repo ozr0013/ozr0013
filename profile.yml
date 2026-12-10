@@ -50,6 +50,10 @@ intro: >-
   Full-stack engineer at MindsmithAI · CS Honors at the University of Utah '27 ·
   researching web agents at the Kahlert School of Computing.
 
+# Repos left out of the "commits by repo" chart (your profile repo always is).
+activity_skip:
+  - daily-log
+
 # --- open source -------------------------------------------------------------
 # PRs to other people's projects. State (merged / in review) and the diff size
 # are read from GitHub on every build, so nothing here goes stale.

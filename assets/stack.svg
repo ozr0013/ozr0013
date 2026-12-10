@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 148" width="760" height="148" role="img" aria-label="Tools: Python, TypeScript, Java, C# / .NET, Kotlin, Swift, Angular, Next.js, Spring Boot, FastAPI, PyTorch, LangGraph, FAISS, Ollama, Claude API, PostgreSQL, Supabase, Docker, Vercel">
+<defs><style>.bg { fill: #16181c;  }.num { fill: #e2574c; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }.h { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 26px; }.meta { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.sh { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .12em; }.acc { fill: #e2574c;  }.accl { stroke: #e2574c; }.lede { fill: #b3b0a8; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 18px; }.pill { fill: none; stroke: #4b4e55; }.pill-t { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }.link { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.num { fill: #b3332b; }.h { fill: #17181a; }.meta { fill: #66686d; }.sh { fill: #4c4d50; }.acc { fill: #b3332b; }.accl { stroke: #b3332b; }.lede { fill: #4c4d50; }.pill { stroke: #a7a59f; }.pill-t { fill: #17181a; }.link { fill: #17181a; }}</style></defs>
+<rect width="760" height="148" rx="12" class="bg"/>
+<rect x="24" y="24" width="69.9" height="28" rx="14" class="pill"/><text x="59" y="42" text-anchor="middle" class="pill-t">Python</text>
+<rect x="101.9" y="24" width="99.2" height="28" rx="14" class="pill"/><text x="151.5" y="42" text-anchor="middle" class="pill-t">TypeScript</text>
+<rect x="209.1" y="24" width="55.3" height="28" rx="14" class="pill"/><text x="236.8" y="42" text-anchor="middle" class="pill-t">Java</text>
+<rect x="272.4" y="24" width="91.9" height="28" rx="14" class="pill"/><text x="318.3" y="42" text-anchor="middle" class="pill-t">C# / .NET</text>
+<rect x="372.3" y="24" width="69.9" height="28" rx="14" class="pill"/><text x="407.2" y="42" text-anchor="middle" class="pill-t">Kotlin</text>
+<rect x="450.2" y="24" width="62.6" height="28" rx="14" class="pill"/><text x="481.5" y="42" text-anchor="middle" class="pill-t">Swift</text>
+<rect x="520.8" y="24" width="77.2" height="28" rx="14" class="pill"/><text x="559.4" y="42" text-anchor="middle" class="pill-t">Angular</text>
+<rect x="606" y="24" width="77.2" height="28" rx="14" class="pill"/><text x="644.7" y="42" text-anchor="middle" class="pill-t">Next.js</text>
+<rect x="24" y="60" width="106.5" height="28" rx="14" class="pill"/><text x="77.3" y="78" text-anchor="middle" class="pill-t">Spring Boot</text>
+<rect x="138.5" y="60" width="77.2" height="28" rx="14" class="pill"/><text x="177.1" y="78" text-anchor="middle" class="pill-t">FastAPI</text>
+<rect x="223.8" y="60" width="77.2" height="28" rx="14" class="pill"/><text x="262.4" y="78" text-anchor="middle" class="pill-t">PyTorch</text>
+<rect x="309" y="60" width="91.9" height="28" rx="14" class="pill"/><text x="354.9" y="78" text-anchor="middle" class="pill-t">LangGraph</text>
+<rect x="408.9" y="60" width="62.6" height="28" rx="14" class="pill"/><text x="440.2" y="78" text-anchor="middle" class="pill-t">FAISS</text>
+<rect x="479.5" y="60" width="69.9" height="28" rx="14" class="pill"/><text x="514.4" y="78" text-anchor="middle" class="pill-t">Ollama</text>
+<rect x="557.4" y="60" width="99.2" height="28" rx="14" class="pill"/><text x="607" y="78" text-anchor="middle" class="pill-t">Claude API</text>
+<rect x="24" y="96" width="99.2" height="28" rx="14" class="pill"/><text x="73.6" y="114" text-anchor="middle" class="pill-t">PostgreSQL</text>
+<rect x="131.2" y="96" width="84.6" height="28" rx="14" class="pill"/><text x="173.5" y="114" text-anchor="middle" class="pill-t">Supabase</text>
+<rect x="223.8" y="96" width="69.9" height="28" rx="14" class="pill"/><text x="258.7" y="114" text-anchor="middle" class="pill-t">Docker</text>
+<rect x="301.7" y="96" width="69.9" height="28" rx="14" class="pill"/><text x="336.6" y="114" text-anchor="middle" class="pill-t">Vercel</text>
+</svg>

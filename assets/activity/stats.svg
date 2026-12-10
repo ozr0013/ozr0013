@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" role="img" aria-label="Contribution stats for the last year: 363 commits, 14 pull requests, 2 issues, 68 d longest streak, 192 active days, 43 best day. Busiest month oct.">
+<defs><style>.bg { fill: #16181c;  }.title { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 18px; }.meta { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.kpi { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 30px; }.kpi-l { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.sub { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }.tick { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }.val { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.lab { fill: #e8e4da; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }.grid { stroke: #30333a; }.rule { stroke: #30333a; }.bar { fill: #e2574c;  }.track { fill: #20232a; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.title { fill: #17181a; }.meta { fill: #66686d; }.kpi { fill: #17181a; }.kpi-l { fill: #66686d; }.sub { fill: #4c4d50; }.tick { fill: #66686d; }.val { fill: #17181a; }.lab { fill: #17181a; }.grid { stroke: #d5d0c6; }.rule { stroke: #d5d0c6; }.bar { fill: #b3332b; }.track { fill: #e2ded5; }}</style></defs>
+<rect width="760" height="352" rx="12" class="bg"/>
+<text x="34" y="36" class="title">The year in numbers</text>
+<text x="726" y="36" text-anchor="end" class="meta">current streak 10 d</text>
+<text x="34" y="94" class="kpi">363</text>
+<text x="34" y="112" class="kpi-l">commits</text>
+<line x1="137.3" y1="62" x2="137.3" y2="112" class="rule"/>
+<text x="149.3" y="94" class="kpi">14</text>
+<text x="149.3" y="112" class="kpi-l">pull requests</text>
+<line x1="252.7" y1="62" x2="252.7" y2="112" class="rule"/>
+<text x="264.7" y="94" class="kpi">2</text>
+<text x="264.7" y="112" class="kpi-l">issues</text>
+<line x1="368" y1="62" x2="368" y2="112" class="rule"/>
+<text x="380" y="94" class="kpi">68 d</text>
+<text x="380" y="112" class="kpi-l">longest streak</text>
+<line x1="483.3" y1="62" x2="483.3" y2="112" class="rule"/>
+<text x="495.3" y="94" class="kpi">192</text>
+<text x="495.3" y="112" class="kpi-l">active days</text>
+<line x1="598.7" y1="62" x2="598.7" y2="112" class="rule"/>
+<text x="610.7" y="94" class="kpi">43</text>
+<text x="610.7" y="112" class="kpi-l">best day</text>
+<line x1="34" y1="134" x2="726" y2="134" class="rule"/>
+<text x="34" y="160" class="sub">contributions per month</text>
+<line x1="60" y1="312" x2="500" y2="312" class="grid"/>
+<text x="54" y="315" text-anchor="end" class="tick">0</text>
+<line x1="60" y1="248" x2="500" y2="248" class="grid"/>
+<text x="54" y="251" text-anchor="end" class="tick">100</text>
+<line x1="60" y1="184" x2="500" y2="184" class="grid"/>
+<text x="54" y="187" text-anchor="end" class="tick">200</text>
+<path d="M67,312 V310.2 Q67,306.2 71,306.2 H85.7 Q89.7,306.2 89.7,310.2 V312 Z" class="bar"><title>jan: 9</title></path>
+<text x="78.3" y="327" text-anchor="middle" class="tick">jan</text>
+<path d="M103.6,312 V298.7 Q103.6,294.7 107.6,294.7 H122.4 Q126.4,294.7 126.4,298.7 V312 Z" class="bar"><title>feb: 27</title></path>
+<text x="115" y="327" text-anchor="middle" class="tick">feb</text>
+<path d="M140.3,312 V282.1 Q140.3,278.1 144.3,278.1 H159 Q163,278.1 163,282.1 V312 Z" class="bar"><title>mar: 53</title></path>
+<text x="151.7" y="327" text-anchor="middle" class="tick">mar</text>
+<path d="M177,312 V276.3 Q177,272.3 181,272.3 H195.7 Q199.7,272.3 199.7,276.3 V312 Z" class="bar"><title>apr: 62</title></path>
+<text x="188.3" y="327" text-anchor="middle" class="tick">apr</text>
+<path d="M213.6,312 V282.1 Q213.6,278.1 217.6,278.1 H232.4 Q236.4,278.1 236.4,282.1 V312 Z" class="bar"><title>may: 53</title></path>
+<text x="225" y="327" text-anchor="middle" class="tick">may</text>
+<path d="M250.3,312 V283.4 Q250.3,279.4 254.3,279.4 H269 Q273,279.4 273,283.4 V312 Z" class="bar"><title>jun: 51</title></path>
+<text x="261.7" y="327" text-anchor="middle" class="tick">jun</text>
+<path d="M287,312 V268.6 Q287,264.6 291,264.6 H305.7 Q309.7,264.6 309.7,268.6 V312 Z" class="bar"><title>jul: 74</title></path>
+<text x="298.3" y="327" text-anchor="middle" class="tick">jul</text>
+<path d="M323.6,312 V273.8 Q323.6,269.8 327.6,269.8 H342.4 Q346.4,269.8 346.4,273.8 V312 Z" class="bar"><title>aug: 66</title></path>
+<text x="335" y="327" text-anchor="middle" class="tick">aug</text>
+<path d="M360.3,312 V264.8 Q360.3,260.8 364.3,260.8 H379 Q383,260.8 383,264.8 V312 Z" class="bar"><title>sep: 80</title></path>
+<text x="371.7" y="327" text-anchor="middle" class="tick">sep</text>
+<path d="M397,312 V218.7 Q397,214.7 401,214.7 H415.7 Q419.7,214.7 419.7,218.7 V312 Z" class="bar"><title>oct: 152</title></path>
+<text x="408.3" y="327" text-anchor="middle" class="tick">oct</text>
+<text x="408.3" y="208.7" text-anchor="middle" class="val">152</text>
+<path d="M433.6,312 V268 Q433.6,264 437.6,264 H452.4 Q456.4,264 456.4,268 V312 Z" class="bar"><title>nov: 75</title></path>
+<text x="445" y="327" text-anchor="middle" class="tick">nov</text>
+<path d="M470.3,312 V286.6 Q470.3,282.6 474.3,282.6 H489 Q493,282.6 493,286.6 V312 Z" class="bar"><title>dec: 46</title></path>
+<text x="481.7" y="327" text-anchor="middle" class="tick">dec</text>
+<text x="481.7" y="276.6" text-anchor="middle" class="val">46</text>
+<text x="540" y="160" class="sub">by day of week</text>
+<line x1="566" y1="312" x2="726" y2="312" class="grid"/>
+<text x="560" y="315" text-anchor="end" class="tick">0</text>
+<line x1="566" y1="248" x2="726" y2="248" class="grid"/>
+<text x="560" y="251" text-anchor="end" class="tick">100</text>
+<line x1="566" y1="184" x2="726" y2="184" class="grid"/>
+<text x="560" y="187" text-anchor="end" class="tick">200</text>
+<path d="M570.3,312 V275 Q570.3,271 574.3,271 H580.5 Q584.5,271 584.5,275 V312 Z" class="bar"><title>s: 64</title></path>
+<text x="577.4" y="327" text-anchor="middle" class="tick">s</text>
+<path d="M593.2,312 V261.6 Q593.2,257.6 597.2,257.6 H603.4 Q607.4,257.6 607.4,261.6 V312 Z" class="bar"><title>m: 85</title></path>
+<text x="600.3" y="327" text-anchor="middle" class="tick">m</text>
+<path d="M616.1,312 V253.9 Q616.1,249.9 620.1,249.9 H626.2 Q630.2,249.9 630.2,253.9 V312 Z" class="bar"><title>t: 97</title></path>
+<text x="623.1" y="327" text-anchor="middle" class="tick">t</text>
+<path d="M638.9,312 V232.8 Q638.9,228.8 642.9,228.8 H649.1 Q653.1,228.8 653.1,232.8 V312 Z" class="bar"><title>w: 130</title></path>
+<text x="646" y="327" text-anchor="middle" class="tick">w</text>
+<path d="M661.8,312 V243.7 Q661.8,239.7 665.8,239.7 H671.9 Q675.9,239.7 675.9,243.7 V312 Z" class="bar"><title>t: 113</title></path>
+<text x="668.9" y="327" text-anchor="middle" class="tick">t</text>
+<path d="M684.6,312 V223.2 Q684.6,219.2 688.6,219.2 H694.8 Q698.8,219.2 698.8,223.2 V312 Z" class="bar"><title>f: 145</title></path>
+<text x="691.7" y="327" text-anchor="middle" class="tick">f</text>
+<text x="691.7" y="213.2" text-anchor="middle" class="val">145</text>
+<path d="M707.5,312 V243 Q707.5,239 711.5,239 H717.7 Q721.7,239 721.7,243 V312 Z" class="bar"><title>s: 114</title></path>
+<text x="714.6" y="327" text-anchor="middle" class="tick">s</text>
+</svg>

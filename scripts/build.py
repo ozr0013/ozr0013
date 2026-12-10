@@ -309,18 +309,26 @@ def render_card(cfg: dict) -> None:
 LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 
-def render_contributions(cfg: dict) -> None:
-    q = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
-           totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
-    res = gh("graphql", {"query": q, "variables": {"u": cfg["owner"]}})
-    try:
-        cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    except (TypeError, KeyError):
-        if (ASSETS / "contributions.svg").exists():
-            print("  ! no calendar data, keeping the last contributions.svg", file=sys.stderr)
-            return
-        cal = {"totalContributions": 0, "weeks": []}
+ACTIVITY_Q = """query($u:String!){user(login:$u){contributionsCollection{
+  totalCommitContributions totalPullRequestContributions
+  totalPullRequestReviewContributions totalIssueContributions
+  commitContributionsByRepository(maxRepositories: 25){
+    repository{ nameWithOwner isPrivate isFork owner{login} } contributions{ totalCount } }
+  contributionCalendar{ totalContributions
+    weeks{ contributionDays{ date contributionCount contributionLevel } } } }}}"""
 
+
+def fetch_activity(cfg: dict) -> dict | None:
+    res = gh("graphql", {"query": ACTIVITY_Q, "variables": {"u": cfg["owner"]}})
+    try:
+        return res["data"]["user"]["contributionsCollection"]
+    except (TypeError, KeyError):
+        print("  ! no activity data, keeping the last activity plates", file=sys.stderr)
+        return None
+
+
+def render_contributions(coll: dict) -> None:
+    cal = coll["contributionCalendar"]
     W, H, X0, Y0, CELL, GAP = 760, 172, 34, 62, 10, 3
     total = cal["totalContributions"]
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
@@ -530,15 +538,338 @@ def render_rows(cfg: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# plate 7: activity in numbers and charts
+# ---------------------------------------------------------------------------
+def nice_step(v: float) -> int:
+    if v <= 0:
+        return 1
+    mag = 10 ** math.floor(math.log10(v))
+    for m in (1, 2, 5, 10):
+        if v <= m * mag:
+            return int(m * mag) or 1
+    return int(10 * mag)
+
+
+def bar_up(x: float, base: float, w: float, h: float, r: float = 4) -> str:
+    """Vertical bar anchored to the baseline, rounded only at the data end."""
+    if h <= 0:
+        return ""
+    r = min(r, h, w / 2)
+    t = base - h
+    return (f'M{fmt(x)},{fmt(base)} V{fmt(t + r)} Q{fmt(x)},{fmt(t)} {fmt(x + r)},{fmt(t)} '
+            f'H{fmt(x + w - r)} Q{fmt(x + w)},{fmt(t)} {fmt(x + w)},{fmt(t + r)} V{fmt(base)} Z')
+
+
+def bar_right(x: float, y: float, w: float, h: float, r: float = 4) -> str:
+    if w <= 0:
+        return ""
+    r = min(r, w, h / 2)
+    e = x + w
+    return (f'M{fmt(x)},{fmt(y)} H{fmt(e - r)} Q{fmt(e)},{fmt(y)} {fmt(e)},{fmt(y + r)} '
+            f'V{fmt(y + h - r)} Q{fmt(e)},{fmt(y + h)} {fmt(e - r)},{fmt(y + h)} H{fmt(x)} Z')
+
+
+CHART_STYLE = {
+    "bg": fill("bg"),
+    "title": (f"fill: {DARK['text']}; font-family: {SERIF}; font-size: 18px;", f"fill: {LIGHT['text']};"),
+    "meta": (f"fill: {DARK['muted']}; font-family: {MONO}; font-size: 11px;", f"fill: {LIGHT['muted']};"),
+    "kpi": (f"fill: {DARK['text']}; font-family: {SERIF}; font-size: 30px;", f"fill: {LIGHT['text']};"),
+    "kpi-l": (f"fill: {DARK['muted']}; font-family: {MONO}; font-size: 10px;", f"fill: {LIGHT['muted']};"),
+    "sub": (f"fill: {DARK['soft']}; font-family: {MONO}; font-size: 10.5px;", f"fill: {LIGHT['soft']};"),
+    "tick": (f"fill: {DARK['muted']}; font-family: {MONO}; font-size: 9.5px;", f"fill: {LIGHT['muted']};"),
+    "val": (f"fill: {DARK['text']}; font-family: {MONO}; font-size: 10px;", f"fill: {LIGHT['text']};"),
+    "lab": (f"fill: {DARK['text']}; font-family: {SANS}; font-size: 12px;", f"fill: {LIGHT['text']};"),
+    "grid": (f"stroke: {DARK['rule']};", f"stroke: {LIGHT['rule']};"),
+    "rule": (f"stroke: {DARK['rule']};", f"stroke: {LIGHT['rule']};"),
+    "bar": fill("accent"),
+    "track": (f"fill: {DARK['raise_']};", f"fill: {LIGHT['raise_']};"),
+}
+
+
+def streaks(days: list[dict]) -> tuple[int, int]:
+    longest = run = 0
+    for d in days:
+        run = run + 1 if d["contributionCount"] else 0
+        longest = max(longest, run)
+    current = 0
+    tail = list(days)
+    if tail and not tail[-1]["contributionCount"]:
+        tail.pop()  # today can still be empty without breaking the streak
+    for d in reversed(tail):
+        if not d["contributionCount"]:
+            break
+        current += 1
+    return longest, current
+
+
+def column_chart(x0: float, x1: float, top: float, base: float, labels: list[str],
+                 values: list[int], highlight: set[int]) -> list[str]:
+    out = []
+    peak = max(values, default=0)
+    step = nice_step(peak / 2) if peak else 1
+    ymax = max(step * 2, step * math.ceil(peak / step))
+    plot_x = x0 + 26
+    for t in range(0, ymax + 1, step):
+        y = base - (base - top) * t / ymax
+        out.append(f'<line x1="{fmt(plot_x)}" y1="{fmt(y)}" x2="{fmt(x1)}" y2="{fmt(y)}" class="grid"/>')
+        out.append(f'<text x="{fmt(plot_x - 6)}" y="{fmt(y + 3)}" text-anchor="end" class="tick">{t}</text>')
+    slot = (x1 - plot_x) / max(1, len(values))
+    bw = max(4, min(slot - 2, slot * 0.62))
+    for i, (lab, v) in enumerate(zip(labels, values)):
+        x = plot_x + i * slot + (slot - bw) / 2
+        h = (base - top) * v / ymax
+        if v:
+            out.append(f'<path d="{bar_up(x, base, bw, h)}" class="bar"><title>{esc(lab)}: {v}</title></path>')
+        out.append(f'<text x="{fmt(x + bw / 2)}" y="{fmt(base + 15)}" text-anchor="middle" class="tick">{esc(lab)}</text>')
+        if i in highlight and v:
+            out.append(f'<text x="{fmt(x + bw / 2)}" y="{fmt(base - h - 6)}" text-anchor="middle" class="val">{v}</text>')
+    return out
+
+
+def render_stats(coll: dict) -> dict:
+    cal = coll["contributionCalendar"]
+    days = sorted((d for w in cal["weeks"] for d in w["contributionDays"]), key=lambda d: d["date"])
+    longest, current = streaks(days)
+    active = sum(1 for d in days if d["contributionCount"])
+
+    months: dict[str, int] = {}
+    weekday = [0] * 7
+    for d in days:
+        day = dt.date.fromisoformat(d["date"])
+        months[day.strftime("%Y-%m")] = months.get(day.strftime("%Y-%m"), 0) + d["contributionCount"]
+        weekday[(day.weekday() + 1) % 7] += d["contributionCount"]
+    keys = sorted(months)[-12:]
+    m_vals = [months[k] for k in keys]
+    m_labs = [dt.date.fromisoformat(k + "-01").strftime("%b").lower()[:3] for k in keys]
+
+    W, H = 760, 352
+    best = max(days, key=lambda d: d["contributionCount"], default={"contributionCount": 0})
+    kinds = [(coll["totalCommitContributions"], "commits"),
+             (coll["totalPullRequestContributions"], "pull requests"),
+             (coll["totalPullRequestReviewContributions"], "reviews"),
+             (coll["totalIssueContributions"], "issues")]
+    kpis = [(f"{v:,}", lab) for v, lab in kinds if v]  # a zero tile says nothing
+    kpis += [(f"{longest} d", "longest streak"), (f"{active}", "active days"),
+             (f'{best["contributionCount"]}', "best day")]
+    kpis = kpis[:6]
+    tw = (W - 68) / len(kpis)
+    parts = [style(CHART_STYLE), f'<rect width="{W}" height="{H}" rx="12" class="bg"/>',
+             f'<text x="34" y="36" class="title">The year in numbers</text>',
+             f'<text x="{W - 34}" y="36" text-anchor="end" class="meta">current streak {current} d</text>']
+    for i, (v, lab) in enumerate(kpis):
+        x = 34 + i * tw
+        if i:
+            parts.append(f'<line x1="{fmt(x - 12)}" y1="62" x2="{fmt(x - 12)}" y2="112" class="rule"/>')
+        parts.append(f'<text x="{fmt(x)}" y="94" class="kpi">{esc(v)}</text>')
+        parts.append(f'<text x="{fmt(x)}" y="112" class="kpi-l">{esc(lab)}</text>')
+    parts.append(f'<line x1="34" y1="134" x2="{W - 34}" y2="134" class="rule"/>')
+
+    top, base = 184, 312
+    peak_m = max(range(len(m_vals)), key=lambda i: m_vals[i]) if m_vals else 0
+    parts.append('<text x="34" y="160" class="sub">contributions per month</text>')
+    parts += column_chart(34, 500, top, base, m_labs, m_vals, {peak_m, len(m_vals) - 1})
+    peak_w = max(range(7), key=lambda i: weekday[i])
+    parts.append('<text x="540" y="160" class="sub">by day of week</text>')
+    parts += column_chart(540, W - 34, top, base, list("smtwtfs"), weekday, {peak_w})
+
+    label = (f"Contribution stats for the last year: " + ", ".join(f"{v} {l}" for v, l in kpis)
+             + f". Busiest month {m_labs[peak_m] if m_labs else ''}.")
+    write("activity/stats.svg", svg(W, H, "\n".join(parts), label))
+    return {"commits": coll["totalCommitContributions"]}
+
+
+def public_languages(owner: str) -> list[tuple[str, int]]:
+    repos = gh(f"users/{owner}/repos?per_page=100&type=owner") or []
+    totals: dict[str, int] = {}
+    for r in repos:
+        if r.get("fork") or r.get("private"):
+            continue
+        for lang, n in (gh(f"repos/{r['full_name']}/languages") or {}).items():
+            totals[lang] = totals.get(lang, 0) + n
+    return sorted(totals.items(), key=lambda kv: -kv[1])
+
+
+def hbar_column(x0: float, x1: float, y0: float, title: str, rows: list[tuple[str, int, str]]) -> list[str]:
+    out = [f'<text x="{fmt(x0)}" y="{fmt(y0)}" class="sub">{esc(title)}</text>']
+    label_w, val_w = 132, 46
+    bx, bmax = x0 + label_w, (x1 - x0) - label_w - val_w
+    peak = max((v for _, v, _ in rows), default=1) or 1
+    for i, (lab, v, shown) in enumerate(rows):
+        y = y0 + 22 + i * 28
+        if len(lab) > 17:
+            lab = lab[:16] + "…"
+        out.append(f'<text x="{fmt(x0)}" y="{fmt(y + 9)}" class="lab">{esc(lab)}</text>')
+        out.append(f'<path d="{bar_right(bx, y, bmax, 10)}" class="track"/>')
+        out.append(f'<path d="{bar_right(bx, y, max(3, bmax * v / peak), 10)}" class="bar"><title>{esc(lab)}: {esc(shown)}</title></path>')
+        out.append(f'<text x="{fmt(x1)}" y="{fmt(y + 9)}" text-anchor="end" class="val">{esc(shown)}</text>')
+    return out
+
+
+def render_mix(cfg: dict, coll: dict) -> None:
+    owner = cfg["owner"]
+    skip = {owner.lower(), *(r.lower() for r in cfg.get("activity_skip", []))}
+    repos = []
+    for item in coll.get("commitContributionsByRepository", []):
+        rep = item["repository"]
+        if rep["isPrivate"]:
+            continue  # private work never appears on the public page
+        if rep["nameWithOwner"].split("/", 1)[1].lower() in skip:
+            continue
+        name = rep["nameWithOwner"]
+        short = name.split("/", 1)[1]  # the plate says these are repos; the owner adds noise
+        repos.append((short, item["contributions"]["totalCount"], str(item["contributions"]["totalCount"])))
+    repos = repos[:6]
+
+    langs = public_languages(owner)
+    total = sum(n for _, n in langs) or 1
+    top = langs[:5]
+    rest = sum(n for _, n in langs[5:])
+    lang_rows = [(l, n, f"{100 * n / total:.0f}%") for l, n in top]
+    if rest:
+        lang_rows.append(("Other", rest, f"{100 * rest / total:.0f}%"))
+
+    n = max(len(repos), len(lang_rows), 1)
+    W, H = 760, 72 + n * 28 + 8
+    parts = [style(CHART_STYLE), f'<rect width="{W}" height="{H}" rx="12" class="bg"/>',
+             f'<text x="34" y="36" class="title">Where the work went</text>',
+             f'<text x="{W - 34}" y="36" text-anchor="end" class="meta">public repos only</text>']
+    parts += hbar_column(34, 360, 66, "commits by repo, last year", repos)
+    parts += hbar_column(400, W - 34, 66, "languages by code size", lang_rows)
+    label = ("Where the work went. Commits by repo: " + ", ".join(f"{a} {c}" for a, _, c in repos)
+             + ". Languages: " + ", ".join(f"{a} {c}" for a, _, c in lang_rows) + ".")
+    write("activity/mix.svg", svg(W, H, "\n".join(parts), label))
+
+
+# ---------------------------------------------------------------------------
+# plate 8: headers, lede, stack, links, colophon
+# ---------------------------------------------------------------------------
+TEXT_STYLE = {
+    "bg": fill("bg"),
+    "num": (f"fill: {DARK['accent']}; font-family: {MONO}; font-size: 12px;", f"fill: {LIGHT['accent']};"),
+    "h": (f"fill: {DARK['text']}; font-family: {SERIF}; font-size: 26px;", f"fill: {LIGHT['text']};"),
+    "meta": (f"fill: {DARK['muted']}; font-family: {MONO}; font-size: 11px;", f"fill: {LIGHT['muted']};"),
+    "sh": (f"fill: {DARK['soft']}; font-family: {MONO}; font-size: 11px; letter-spacing: .12em;", f"fill: {LIGHT['soft']};"),
+    "acc": fill("accent"),
+    "accl": (f"stroke: {DARK['accent']};", f"stroke: {LIGHT['accent']};"),
+    "lede": (f"fill: {DARK['soft']}; font-family: {SERIF}; font-style: italic; font-size: 18px;", f"fill: {LIGHT['soft']};"),
+    "pill": (f"fill: none; stroke: {DARK['faint']};", f"stroke: {LIGHT['faint']};"),
+    "pill-t": (f"fill: {DARK['text']}; font-family: {MONO}; font-size: 12px;", f"fill: {LIGHT['text']};"),
+    "link": (f"fill: {DARK['text']}; font-family: {MONO}; font-size: 12.5px;", f"fill: {LIGHT['text']};"),
+}
+
+
+def slugify(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def render_header(num: int, title: str, meta: str = "") -> str:
+    W, H = 760, 60
+    body = "\n".join([
+        style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="10" class="bg"/>',
+        f'<text x="24" y="37" class="num">{num:02d}</text>',
+        f'<line x1="50" y1="18" x2="50" y2="42" class="accl"/>',
+        f'<text x="64" y="39" class="h">{esc(title)}</text>',
+        f'<text x="{W - 24}" y="36" text-anchor="end" class="meta">{esc(meta)}</text>' if meta else "",
+    ])
+    name = f"head/{num:02d}-{slugify(title)}.svg"
+    write(name, svg(W, H, body, f"{title}. {meta}".strip(". ")))
+    return f"assets/{name}"
+
+
+def render_subhead(text: str) -> str:
+    W, H = 760, 34
+    body = "\n".join([
+        style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="8" class="bg"/>',
+        f'<rect x="22" y="16" width="12" height="2" class="acc"/>',
+        f'<text x="44" y="21.5" class="sh">{esc(text.upper())}</text>',
+    ])
+    name = f"head/sub-{slugify(text)}.svg"
+    write(name, svg(W, H, body, text))
+    return f"assets/{name}"
+
+
+def wrap(text: str, max_px: float, size: float) -> list[str]:
+    lines, cur = [], ""
+    for word in text.split():
+        cand = f"{cur} {word}".strip()
+        if w_serif(cand, size) > max_px and cur:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = cand
+    return lines + ([cur] if cur else [])
+
+
+def render_lede(text: str) -> str:
+    W = 760
+    lines = wrap(text, W - 72, 18 * 0.95)
+    H = 32 + len(lines) * 27
+    body = [style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="12" class="bg"/>',
+            f'<line x1="24" y1="22" x2="24" y2="{H - 22}" class="accl" stroke-width="2"/>']
+    for i, ln in enumerate(lines):
+        body.append(f'<text x="40" y="{36 + i * 27}" class="lede">{esc(ln)}</text>')
+    write("lede.svg", svg(W, H, "\n".join(body), text))
+    return "assets/lede.svg"
+
+
+def render_stack(items: list[str]) -> str:
+    W, PAD, PH, GAP = 760, 24, 28, 8
+    x, y, pills = PAD, PAD, []
+    for t in items:
+        pw = w_mono(t, 12) + 26
+        if x + pw > W - PAD:
+            x, y = PAD, y + PH + GAP
+        pills.append(f'<rect x="{fmt(x)}" y="{y}" width="{fmt(pw)}" height="{PH}" rx="14" class="pill"/>'
+                     f'<text x="{fmt(x + pw / 2)}" y="{y + 18}" text-anchor="middle" class="pill-t">{esc(t)}</text>')
+        x += pw + GAP
+    H = y + PH + PAD
+    body = "\n".join([style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="12" class="bg"/>', *pills])
+    write("stack.svg", svg(W, H, body, "Tools: " + ", ".join(items)))
+    return "assets/stack.svg"
+
+
+def render_link(text: str) -> tuple[str, int]:
+    W, H = int(w_mono(text + " ↗", 12.5) + 52), 40
+    body = "\n".join([
+        style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="20" class="bg"/>',
+        f'<circle cx="22" cy="20" r="3.5" class="acc"/>',
+        f'<text x="34" y="24.5" class="link">{esc(text)} ↗</text>',
+    ])
+    name = f"links/{slugify(text)}.svg"
+    write(name, svg(W, H, body, text))
+    return f"assets/{name}", W
+
+
+def render_colophon(text: str) -> str:
+    W, H = 760, 44
+    body = "\n".join([style(TEXT_STYLE), f'<rect width="{W}" height="{H}" rx="10" class="bg"/>',
+                      f'<text x="{W // 2}" y="27" text-anchor="middle" class="meta">{esc(text)}</text>'])
+    write("colophon.svg", svg(W, H, body, text))
+    return "assets/colophon.svg"
+
+
+# ---------------------------------------------------------------------------
 # README
 # ---------------------------------------------------------------------------
 def img(file: str, alt: str, width: str = "100%") -> str:
     return f'<img src="{file}" width="{width}" alt="{esc(alt)}">'
 
 
-def render_readme(cfg, oss, flags, groups) -> None:
+def render_readme(cfg, oss, flags, groups, activity_total: int | None) -> None:
     hero = cfg["hero"]
     merged = sum(1 for o in oss if o["merged"])
+    stack = [s.strip() for s in cfg["stack"].split("·") if s.strip()]
+    n = 0
+
+    def head(title, meta=""):
+        nonlocal n
+        n += 1
+        return [img(render_header(n, title, meta), f"{title}. {meta}".strip(". ")), ""]
+
+    def a_img(url, file, alt, width="100%"):
+        return f'<a href="{url}">{img(file, alt, width)}</a>'
+
+    act_meta = f"{activity_total:,} contributions · last 12 months" if activity_total is not None else "last 12 months"
     lines = [
         "<!-- Built by scripts/build.py from profile.yml. Edit those, not this file. -->",
         "",
@@ -546,41 +877,34 @@ def render_readme(cfg, oss, flags, groups) -> None:
         "",
         img("assets/card.svg", "A card answering one question for each audience: hiring, hackathons, builders."),
         "",
+        img(render_lede(cfg["intro"].strip()), cfg["intro"].strip()),
+        "",
+        *head("Activity", act_meta),
         img("assets/contributions.svg", "GitHub contribution calendar for the last year."),
         "",
-        cfg["intro"].strip(),
+        img("assets/activity/stats.svg", "Contribution stats: totals by type, streaks, per month and by weekday."),
         "",
-        "### Open source",
+        img("assets/activity/mix.svg", "Where the work went: commits by repo and languages by code size."),
         "",
-        f"<sub>Pull requests to other people's projects · {merged} merged, {len(oss) - merged} in review. "
-        "Status is refreshed nightly.</sub>",
-        "",
+        *head("Open source", f"{merged} merged · {len(oss) - merged} in review · checked nightly"),
     ]
-    for o in oss:
-        lines.append(f'<a href="{o["url"]}">{img(o["file"], o["alt"])}</a><br>')
-    lines += ["", "### Flagships", "", '<p align="center">']
-    for f in flags:
-        lines.append(f'  <a href="{f["url"]}">{img(f["file"], f["alt"], "49%")}</a>')
-    lines += ["</p>", "", "### Work", ""]
+    lines += [a_img(o["url"], o["file"], o["alt"]) + "<br>" for o in oss]
+    lines += ["", *head("Flagships", f"{len(flags)} projects"), '<p align="center">']
+    lines += [f'  {a_img(f["url"], f["file"], f["alt"], "49%")}' for f in flags]
+    lines += ["</p>", "", *head("Work", "one row per repo")]
     for g in groups:
-        lines += [f"#### {g['name']}", ""]
-        for r in g["rows"]:
-            lines.append(f'<a href="{r["url"]}">{img(r["file"], r["alt"])}</a><br>')
+        lines.append(img(render_subhead(g["name"]), g["name"]) + "<br>")
+        lines += [a_img(r["url"], r["file"], r["alt"]) + "<br>" for r in g["rows"]]
         lines.append("")
-    lines += [
-        "### Set in",
-        "",
-        cfg["stack"].strip(),
-        "",
-        "### Correspondence",
-        "",
-        " · ".join(f"[{t}]({u})" for t, u in cfg["links"]),
-        "",
-        "### Colophon",
-        "",
-        "*Plates are hand-rolled SVG, rebuilt nightly by GitHub Actions from `profile.yml`.*",
-        "",
-    ]
+    lines += [*head("Set in", f"{len(stack)} tools"), img(render_stack(stack), "Tools: " + ", ".join(stack)), ""]
+    lines += head("Correspondence")
+    pills = []
+    for text, url in cfg["links"]:
+        file, w = render_link(text)
+        pills.append(f'<a href="{url}"><img src="{file}" width="{w}" alt="{esc(text)}"></a>')
+    lines += ["<p>" + " ".join(pills) + "</p>", ""]
+    lines += [img(render_colophon("Plates are hand-rolled SVG, rebuilt nightly by GitHub Actions from profile.yml."),
+                  "Colophon: plates are SVG, rebuilt nightly by GitHub Actions."), ""]
     (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -588,11 +912,18 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / "profile.yml").read_text(encoding="utf-8"))
     print("hero"); render_hero(cfg)
     print("card"); render_card(cfg)
-    print("contributions"); render_contributions(cfg)
+    print("activity")
+    coll = fetch_activity(cfg)
+    total = None
+    if coll:
+        render_contributions(coll)
+        render_stats(coll)
+        render_mix(cfg, coll)
+        total = coll["contributionCalendar"]["totalContributions"]
     print("open source"); oss = render_oss(cfg)
     print("flagships"); flags = render_flagships(cfg)
     print("rows"); groups = render_rows(cfg)
-    render_readme(cfg, oss, flags, groups)
+    render_readme(cfg, oss, flags, groups, total)
     print("README.md written")
 
 
