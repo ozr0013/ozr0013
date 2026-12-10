@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" role="img" aria-label="Contribution stats for the last year: 363 commits, 14 pull requests, 2 issues, 68 d longest streak, 192 active days, 43 best day. Busiest month oct.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" role="img" aria-label="Contribution stats for the last year: 363 commits, 14 pull requests, 2 issues, 68 d longest streak, 194 active days, 44 best day. Busiest month oct.">
 <defs><style>.bg { fill: #16181c;  }.title { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 18px; }.meta { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.kpi { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 30px; }.kpi-l { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.sub { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }.tick { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }.val { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }.lab { fill: #e8e4da; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }.grid { stroke: #30333a; }.rule { stroke: #30333a; }.bar { fill: #e2574c;  }.track { fill: #20232a; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.title { fill: #17181a; }.meta { fill: #66686d; }.kpi { fill: #17181a; }.kpi-l { fill: #66686d; }.sub { fill: #4c4d50; }.tick { fill: #66686d; }.val { fill: #17181a; }.lab { fill: #17181a; }.grid { stroke: #d5d0c6; }.rule { stroke: #d5d0c6; }.bar { fill: #b3332b; }.track { fill: #e2ded5; }}</style></defs>
 <rect width="760" height="352" rx="12" class="bg"/>
 <text x="34" y="36" class="title">The year in numbers</text>
@@ -15,10 +15,10 @@
 <text x="380" y="94" class="kpi">68 d</text>
 <text x="380" y="112" class="kpi-l">longest streak</text>
 <line x1="483.3" y1="62" x2="483.3" y2="112" class="rule"/>
-<text x="495.3" y="94" class="kpi">192</text>
+<text x="495.3" y="94" class="kpi">194</text>
 <text x="495.3" y="112" class="kpi-l">active days</text>
 <line x1="598.7" y1="62" x2="598.7" y2="112" class="rule"/>
-<text x="610.7" y="94" class="kpi">43</text>
+<text x="610.7" y="94" class="kpi">44</text>
 <text x="610.7" y="112" class="kpi-l">best day</text>
 <line x1="34" y1="134" x2="726" y2="134" class="rule"/>
 <text x="34" y="160" class="sub">contributions per month</text>
@@ -61,19 +61,19 @@
 <text x="560" y="251" text-anchor="end" class="tick">100</text>
 <line x1="566" y1="184" x2="726" y2="184" class="grid"/>
 <text x="560" y="187" text-anchor="end" class="tick">200</text>
-<path d="M570.3,312 V275 Q570.3,271 574.3,271 H580.5 Q584.5,271 584.5,275 V312 Z" class="bar"><title>s: 64</title></path>
+<path d="M570.3,312 V272.5 Q570.3,268.5 574.3,268.5 H580.5 Q584.5,268.5 584.5,272.5 V312 Z" class="bar"><title>s: 68</title></path>
 <text x="577.4" y="327" text-anchor="middle" class="tick">s</text>
 <path d="M593.2,312 V261.6 Q593.2,257.6 597.2,257.6 H603.4 Q607.4,257.6 607.4,261.6 V312 Z" class="bar"><title>m: 85</title></path>
 <text x="600.3" y="327" text-anchor="middle" class="tick">m</text>
-<path d="M616.1,312 V253.9 Q616.1,249.9 620.1,249.9 H626.2 Q630.2,249.9 630.2,253.9 V312 Z" class="bar"><title>t: 97</title></path>
+<path d="M616.1,312 V254.6 Q616.1,250.6 620.1,250.6 H626.2 Q630.2,250.6 630.2,254.6 V312 Z" class="bar"><title>t: 96</title></path>
 <text x="623.1" y="327" text-anchor="middle" class="tick">t</text>
-<path d="M638.9,312 V232.8 Q638.9,228.8 642.9,228.8 H649.1 Q653.1,228.8 653.1,232.8 V312 Z" class="bar"><title>w: 130</title></path>
+<path d="M638.9,312 V233.4 Q638.9,229.4 642.9,229.4 H649.1 Q653.1,229.4 653.1,233.4 V312 Z" class="bar"><title>w: 129</title></path>
 <text x="646" y="327" text-anchor="middle" class="tick">w</text>
-<path d="M661.8,312 V243.7 Q661.8,239.7 665.8,239.7 H671.9 Q675.9,239.7 675.9,243.7 V312 Z" class="bar"><title>t: 113</title></path>
+<path d="M661.8,312 V245.6 Q661.8,241.6 665.8,241.6 H671.9 Q675.9,241.6 675.9,245.6 V312 Z" class="bar"><title>t: 110</title></path>
 <text x="668.9" y="327" text-anchor="middle" class="tick">t</text>
-<path d="M684.6,312 V223.2 Q684.6,219.2 688.6,219.2 H694.8 Q698.8,219.2 698.8,223.2 V312 Z" class="bar"><title>f: 145</title></path>
+<path d="M684.6,312 V220 Q684.6,216 688.6,216 H694.8 Q698.8,216 698.8,220 V312 Z" class="bar"><title>f: 150</title></path>
 <text x="691.7" y="327" text-anchor="middle" class="tick">f</text>
-<text x="691.7" y="213.2" text-anchor="middle" class="val">145</text>
-<path d="M707.5,312 V243 Q707.5,239 711.5,239 H717.7 Q721.7,239 721.7,243 V312 Z" class="bar"><title>s: 114</title></path>
+<text x="691.7" y="210" text-anchor="middle" class="val">150</text>
+<path d="M707.5,312 V245.6 Q707.5,241.6 711.5,241.6 H717.7 Q721.7,241.6 721.7,245.6 V312 Z" class="bar"><title>s: 110</title></path>
 <text x="714.6" y="327" text-anchor="middle" class="tick">s</text>
 </svg>
