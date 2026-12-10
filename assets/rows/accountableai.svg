@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 60" width="760" height="60" role="img" aria-label="AccountableAI: three agents that make sure the vendor actually gets paid. Python · MIT.">
+<defs><style>.bg { fill: #16181c;  }.title { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 19px; }.desc { fill: #8a8c92; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; }.lang { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.age { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.chip { fill: none; stroke: #4b4e55; }.chip-t { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.title { fill: #17181a; }.desc { fill: #66686d; }.lang { fill: #4c4d50; }.age { fill: #66686d; }.chip { stroke: #a7a59f; }.chip-t { fill: #4c4d50; }}</style></defs>
+<rect width="760" height="60" rx="10" class="bg"/>
+<text x="22" y="27" class="title">AccountableAI</text>
+<text x="22" y="46" class="desc">three agents that make sure the vendor actually gets paid.</text>
+<rect x="585.4" y="21" width="54.6" height="18" rx="3" class="chip"/><text x="612.7" y="33.5" text-anchor="middle" class="chip-t">FastAPI</text><rect x="514.3" y="21" width="66.2" height="18" rx="3" class="chip"/><text x="547.4" y="33.5" text-anchor="middle" class="chip-t">LangGraph</text>
+<text x="740" y="27" text-anchor="end" class="lang">Python · MIT</text>
+<text x="740" y="46" text-anchor="end" class="age">1 mo ↗</text>
+</svg>

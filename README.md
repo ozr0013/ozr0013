@@ -1,88 +1,62 @@
-<img src="banner-v2.svg" />
+<!-- Built by scripts/build.py from profile.yml. Edit those, not this file. -->
 
-<div align="center">
+<img src="assets/hero.svg" width="100%" alt="Omar Rizwan. I build AI that shows its work. Full stack, agents, retrieval.">
 
-### `Full Stack Developer` · `AI/ML Engineer` · `Agentic AI`
+<img src="assets/card.svg" width="100%" alt="A card answering one question for each audience: hiring, hackathons, builders.">
 
-*Full-Stack Software Engineer building clean, scalable software at the intersection of AI and real-world applications. CS Honors at the University of Utah (graduating May 2027), building multi-agent LLM pipelines, RAG systems, and production-scale ML, and researching web agents at the Kahlert School of Computing.*
+<img src="assets/contributions.svg" width="100%" alt="GitHub contribution calendar for the last year.">
 
-<br>
+Full-stack engineer at MindsmithAI · CS Honors at the University of Utah '27 · researching web agents at the Kahlert School of Computing.
+
+### Open source
+
+<sub>Pull requests to other people's projects · 2 merged, 2 in review. Status is refreshed nightly.</sub>
+
+<a href="https://github.com/apple/coreai-models/pull/589"><img src="assets/oss/apple-coreai-models-589.svg" width="100%" alt="Merged pull request to apple/coreai-models (#589): Fixed ignored Qwen3 attention biases and Mistral sliding windows."></a><br>
+<a href="https://github.com/microsoft/hve-core/pull/3333"><img src="assets/oss/microsoft-hve-core-3333.svg" width="100%" alt="Merged pull request to microsoft/hve-core (#3333): Corrected the freshness-check skip behaviour in the contributor docs."></a><br>
+<a href="https://github.com/goldmansachs/gs-quant/pull/428"><img src="assets/oss/goldmansachs-gs-quant-428.svg" width="100%" alt="In Review pull request to goldmansachs/gs-quant (#428): Stopped one risk provider from failing another provider&#x27;s futures."></a><br>
+<a href="https://github.com/anthropics/terraform-provider-anthropic/pull/10"><img src="assets/oss/anthropics-terraform-provider-anthropic-10.svg" width="100%" alt="In Review pull request to anthropics/terraform-provider-anthropic (#10): workspace_id now selects the workspace for an unscoped key."></a><br>
+
+### Flagships
 
 <p align="center">
-    <a href="https://www.linkedin.com/in/omarrizwan7">
-      <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-    </a>
-    <a href="https://ozr0013.github.io">
-      <img src="https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=todoist&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://www.instagram.com/omar_riz">
-      <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
-    </a>
-    <a href="mailto:omarrizwan7@gmail.com">
-      <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-    </a>
-  </p>
-  <p align="center">
-    <img src="https://komarev.com/ghpvc/?username=ozr0013&color=blueviolet&style=flat-square&label=Profile+Views" alt="Profile views"/>
-    <img src="https://img.shields.io/github/followers/ozr0013?style=flat-square&logo=github&label=Followers" alt="Followers"/>
-  </p>
+  <a href="https://github.com/ozr0013/AccountableAI"><img src="assets/flagship-accountableai.svg" width="49%" alt="AccountableAI: Agents for accounts payable. agents Agreement, chaser, anomaly, stack LangGraph · FastAPI · Claude, tests 376 · never moves money. cal hacks 13 · 1st."></a>
+  <a href="https://voed1.vercel.app/"><img src="assets/flagship-voed.svg" width="49%" alt="Voed: You talk. It edits. model Gemma on Ollama, local, loop plan → act → re-check screen, engine Real ffmpeg renders. justbuild · 1st."></a>
+  <a href="https://github.com/ozr0013/Digital-Matters---RAG-Chatbot-Utah-Digital-Newspaper"><img src="assets/flagship-digital-matters.svg" width="49%" alt="Digital Matters: Ask a century of Utah news. corpus ~9M newspaper records, index FAISS IVF + PQ, latency Sub-400 ms answers. research · u of utah."></a>
+  <a href="https://github.com/ozr0013/podium"><img src="assets/flagship-podium.svg" width="49%" alt="Podium: Teach your agent to win. skills Ten SKILL.md files, runs in Claude Code, Codex, Cursor, install npx skills add ozr0013/podium. open source · mit."></a>
+  <a href="https://github.com/ozr0013/ai-round"><img src="assets/flagship-ai-round.svg" width="49%" alt="ai-round: Practice the AI-assisted round. round 60 min, unseen codebase, grading Hidden tests + proven traps, deps Zero · Python 3.11+. open source · mit."></a>
+  <a href="https://github.com/ozr0013/GTMPRO"><img src="assets/flagship-flywheel.svg" width="49%" alt="Flywheel: A GTM agent that learns. world ~100 simulated personas, learning Thompson-sampling bandits, playbook Versioned, with rollback. ai builders day · 3rd."></a>
+</p>
 
----
+### Work
 
-## Tech Stack
+#### Agents and AI
 
-<img src="https://skillicons.dev/icons?i=python,ts,js,java,cs,cpp,c,kotlin,swift,html" height="45"/>
+<a href="https://github.com/ozr0013/AccountableAI"><img src="assets/rows/accountableai.svg" width="100%" alt="AccountableAI: three agents that make sure the vendor actually gets paid. Python · MIT."></a><br>
+<a href="https://github.com/ozr0013/Voed"><img src="assets/rows/voed.svg" width="100%" alt="Voed: a voice video editor that looks at your screen, runs ffmpeg, then checks. Python."></a><br>
+<a href="https://github.com/ozr0013/Digital-Matters---RAG-Chatbot-Utah-Digital-Newspaper"><img src="assets/rows/digital-matters-rag.svg" width="100%" alt="Digital Matters RAG: cited answers over the Utah Digital Newspapers archive. Python."></a><br>
+<a href="https://github.com/ozr0013/GTMPRO"><img src="assets/rows/flywheel.svg" width="100%" alt="Flywheel: a self-improving go-to-market agent in a simulated social network. TypeScript."></a><br>
 
-<br>
+#### Tools for builders
 
-<img src="https://skillicons.dev/icons?i=pytorch,sklearn,fastapi,dotnet,angular,nextjs,flutter" height="45"/>
-<img src="https://cdn.simpleicons.org/streamlit/FE4B4B" width="45" alt="Streamlit"/>
-<img src="https://cdn.simpleicons.org/ollama/FFFFFF" width="45" alt="Ollama"/>
-<img src="https://cdn.simpleicons.org/langchain" width="45" alt="LangChain"/>
+<a href="https://github.com/ozr0013/podium"><img src="assets/rows/podium.svg" width="100%" alt="Podium: ten skills that teach a coding agent how to win a hackathon. JavaScript · MIT."></a><br>
+<a href="https://github.com/ozr0013/ai-round"><img src="assets/rows/ai-round.svg" width="100%" alt="ai-round: a gym for the AI-assisted coding interview, with hidden tests. Python · MIT."></a><br>
 
-<br>
+#### Full stack
 
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,supabase,docker,vercel,linux,git,github" height="45"/>
+<a href="https://github.com/ozr0013/realtime-chat"><img src="assets/rows/nexus-chat.svg" width="100%" alt="Nexus Chat: real-time rooms and presence over STOMP and WebSockets, JWT auth. Java."></a><br>
+<a href="https://github.com/ozr0013/ecommerce-api"><img src="assets/rows/e-commerce-api.svg" width="100%" alt="E-commerce API: catalog, cart, orders and auth behind a REST API. Java."></a><br>
+<a href="https://github.com/ozr0013/health-monitor"><img src="assets/rows/health-monitor.svg" width="100%" alt="Health Monitor: pings registered URLs, keeps status history and a live event log. Java."></a><br>
+<a href="https://github.com/ozr0013/Saltify-grill"><img src="assets/rows/saltify-grill.svg" width="100%" alt="Saltify Grill: menu extraction and a digital menu for a Salt Lake City restaurant. JavaScript."></a><br>
 
----
+### Set in
 
-</div>
+Python · TypeScript · Java · C# / .NET · Kotlin · Swift · Angular · Next.js · Spring Boot · FastAPI · PyTorch · LangGraph · FAISS · Ollama · Claude API · PostgreSQL · Supabase · Docker · Vercel
 
-## 🚀 Projects
+### Correspondence
 
-- 🤖 **[Digital Matters RAG Chatbot](https://github.com/ozr0013/Digital-Matters---RAG-Chatbot-Utah-Digital-Newspaper)**: Retrieval-Augmented Generation over ~9M Utah Digital Newspapers records with sub-400ms latency *(Python, FAISS/ChromaDB, LLMs)*
-- 🧠 **StudyAgent**: Multi-agent LLM tutoring system for adaptive CS/ML concept mastery *(Ollama, ChromaDB, SQLite, Streamlit)*
-- 💬 **[Realtime Chat](https://github.com/ozr0013/realtime-chat)**: Full-stack messaging app with WebSocket communication and multi-room support *(Java, Spring Boot)*
-- 🛒 **[E-Commerce API](https://github.com/ozr0013/ecommerce-api)**: RESTful backend for catalog, cart, orders, and auth *(Java, Spring Boot, JPA)*
-- 🍽️ **[Saltify Grill](https://github.com/ozr0013/Saltify-grill)**: Digital menu platform for a Salt Lake City restaurant *(JavaScript, Node.js)*
-- 🖥️ **tsh**: Unix shell with full job control, signal handling, and pipe support *(C)*
+[ozr0013.github.io](https://ozr0013.github.io) · [LinkedIn](https://www.linkedin.com/in/omarrizwan7) · [omarrizwan7@gmail.com](mailto:omarrizwan7@gmail.com)
 
----
+### Colophon
 
-<h2 align="center"> <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30"> GitHub Statistics</h2>
-
-<div align="center">
-
-<!-- Row 1: overall stats + languages -->
-<img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ozr0013&theme=dark" />
-<img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ozr0013&theme=dark" />
-
-<!-- Row 2: profile + contribution graph, and streak (current streak hidden) -->
-<img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ozr0013&theme=dark" />
-<img width="49%" src="https://streak-stats.demolab.com?user=ozr0013&theme=dark&hide_border=true&hide_current_streak=true&date_format=M%20j%5B,%20Y%5D" />
-
-</div>
-
----
-
-<div align="center">
-
-## 🤝 Connect With Me
-
-*Always open to collaborating on AI/ML and agentic systems, and to contributing to community tooling by fixing bugs, improving docs, and building reusable components.*
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/omarrizwan7)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ozr0013)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:omarrizwan7@gmail.com)
-
-</div>
+*Plates are hand-rolled SVG, rebuilt nightly by GitHub Actions from `profile.yml`.*

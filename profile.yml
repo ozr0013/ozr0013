@@ -1,0 +1,179 @@
+# Single source of truth for the profile page.
+# Edit this file, then run:  python3 scripts/build.py
+# The GitHub Action rebuilds every night, so PR states, repo ages,
+# languages and the contribution calendar stay current on their own.
+
+owner: ozr0013
+
+# --- hero plate --------------------------------------------------------------
+hero:
+  first: Omar
+  last: Rizwan
+  initials: OR
+  meta_left: "ozr0013 · salt lake city"
+  meta_right: "cs honors · utah '27"
+  tagline: "I build AI that shows its work."
+  subline: "Full stack, agents, retrieval."
+
+# Labels that orbit the sphere. Keep it to things you'd defend in an interview.
+skills:
+  - Python
+  - TypeScript
+  - Angular
+  - C# / .NET
+  - Java
+  - Spring Boot
+  - FastAPI
+  - PostgreSQL
+  - LangGraph
+  - PyTorch
+  - FAISS
+  - Claude API
+
+# --- the Q&A card (cycles through three audiences) -----------------------------
+card:
+  - audience: "if you are hiring"
+    question: "Can you ship production code?"
+    answer: "Yes. Full stack at MindsmithAI, daily."
+    tags: [Angular, "C# / .NET", TypeScript, Java, PostgreSQL, Docker]
+  - audience: "if you run a hackathon"
+    question: "Do you actually finish?"
+    answer: "Five podiums in 2026. Three of them first."
+    tags: [AccountableAI, Voed, Flywheel, Podium]
+  - audience: "if you build things"
+    question: "What is under the hood?"
+    answer: "Retrieval you can cite. Agents that check."
+    tags: [BM25 + dense, FAISS, LangGraph, Ollama, Claude API]
+
+# One line under the hero plates.
+intro: >-
+  Full-stack engineer at MindsmithAI · CS Honors at the University of Utah '27 ·
+  researching web agents at the Kahlert School of Computing.
+
+# --- open source -------------------------------------------------------------
+# PRs to other people's projects. State (merged / in review) and the diff size
+# are read from GitHub on every build, so nothing here goes stale.
+open_source:
+  - pr: apple/coreai-models#589
+    line: "Fixed ignored Qwen3 attention biases and Mistral sliding windows."
+  - pr: microsoft/hve-core#3333
+    line: "Corrected the freshness-check skip behaviour in the contributor docs."
+  - pr: goldmansachs/gs-quant#428
+    line: "Stopped one risk provider from failing another provider's futures."
+  - pr: anthropics/terraform-provider-anthropic#10
+    line: "workspace_id now selects the workspace for an unscoped key."
+
+# --- flagships -----------------------------------------------------------------
+flagships:
+  - repo: ozr0013/AccountableAI
+    tag: "cal hacks 13 · 1st"
+    title: "AccountableAI"
+    dek: "Agents for accounts payable."
+    facts:
+      - [agents, "Agreement, chaser, anomaly"]
+      - [stack, "LangGraph · FastAPI · Claude"]
+      - [tests, "376 · never moves money"]
+  - repo: ozr0013/Voed
+    tag: "justbuild · 1st"
+    title: "Voed"
+    dek: "You talk. It edits."
+    facts:
+      - [model, "Gemma on Ollama, local"]
+      - [loop, "plan → act → re-check screen"]
+      - [engine, "Real ffmpeg renders"]
+    url: https://voed1.vercel.app/
+    link_label: "voed1.vercel.app ↗"
+  - repo: ozr0013/Digital-Matters---RAG-Chatbot-Utah-Digital-Newspaper
+    tag: "research · u of utah"
+    title: "Digital Matters"
+    dek: "Ask a century of Utah news."
+    facts:
+      - [corpus, "~9M newspaper records"]
+      - [index, "FAISS IVF + PQ"]
+      - [latency, "Sub-400 ms answers"]
+  - repo: ozr0013/podium
+    tag: "open source · mit"
+    title: "Podium"
+    dek: "Teach your agent to win."
+    facts:
+      - [skills, "Ten SKILL.md files"]
+      - [runs in, "Claude Code, Codex, Cursor"]
+      - [install, "npx skills add ozr0013/podium"]
+  - repo: ozr0013/ai-round
+    tag: "open source · mit"
+    title: "ai-round"
+    dek: "Practice the AI-assisted round."
+    facts:
+      - [round, "60 min, unseen codebase"]
+      - [grading, "Hidden tests + proven traps"]
+      - [deps, "Zero · Python 3.11+"]
+  - repo: ozr0013/GTMPRO
+    tag: "ai builders day · 3rd"
+    title: "Flywheel"
+    dek: "A GTM agent that learns."
+    facts:
+      - [world, "~100 simulated personas"]
+      - [learning, "Thompson-sampling bandits"]
+      - [playbook, "Versioned, with rollback"]
+
+# --- work: one row per repo ------------------------------------------------------
+# `tags` are what the project is built from. Language, licence and age are
+# read from GitHub at build time.
+groups:
+  - name: "Agents and AI"
+    repos:
+      - repo: ozr0013/AccountableAI
+        title: "AccountableAI"
+        line: "three agents that make sure the vendor actually gets paid."
+        tags: [LangGraph, FastAPI]
+      - repo: ozr0013/Voed
+        title: "Voed"
+        line: "a voice video editor that looks at your screen, runs ffmpeg, then checks."
+        tags: [Gemma, ffmpeg]
+      - repo: ozr0013/Digital-Matters---RAG-Chatbot-Utah-Digital-Newspaper
+        title: "Digital Matters RAG"
+        line: "cited answers over the Utah Digital Newspapers archive."
+        tags: [FAISS, RAG]
+      - repo: ozr0013/GTMPRO
+        title: "Flywheel"
+        line: "a self-improving go-to-market agent in a simulated social network."
+        tags: [Bandits, Agents]
+  - name: "Tools for builders"
+    repos:
+      - repo: ozr0013/podium
+        title: "Podium"
+        line: "ten skills that teach a coding agent how to win a hackathon."
+        tags: [Skills]
+      - repo: ozr0013/ai-round
+        title: "ai-round"
+        line: "a gym for the AI-assisted coding interview, with hidden tests."
+        tags: [CLI]
+  - name: "Full stack"
+    repos:
+      - repo: ozr0013/realtime-chat
+        title: "Nexus Chat"
+        line: "real-time rooms and presence over STOMP and WebSockets, JWT auth."
+        tags: [Spring Boot, WebSocket]
+      - repo: ozr0013/ecommerce-api
+        title: "E-commerce API"
+        line: "catalog, cart, orders and auth behind a REST API."
+        tags: [Spring Boot, JPA]
+      - repo: ozr0013/health-monitor
+        title: "Health Monitor"
+        line: "pings registered URLs, keeps status history and a live event log."
+        tags: [Spring Boot]
+      - repo: ozr0013/Saltify-grill
+        title: "Saltify Grill"
+        line: "menu extraction and a digital menu for a Salt Lake City restaurant."
+        tags: [Node.js]
+
+# --- footer --------------------------------------------------------------------
+stack: >-
+  Python · TypeScript · Java · C# / .NET · Kotlin · Swift · Angular · Next.js ·
+  Spring Boot · FastAPI · PyTorch · LangGraph · FAISS · Ollama · Claude API ·
+  PostgreSQL · Supabase · Docker · Vercel
+
+links:
+  - [ozr0013.github.io, "https://ozr0013.github.io"]
+  - [LinkedIn, "https://www.linkedin.com/in/omarrizwan7"]
+  - [omarrizwan7@gmail.com, "mailto:omarrizwan7@gmail.com"]

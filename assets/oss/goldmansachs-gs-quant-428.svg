@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 66" width="760" height="66" role="img" aria-label="In Review pull request to goldmansachs/gs-quant (#428): Stopped one risk provider from failing another provider&#x27;s futures.">
+<defs><style>.bg { fill: #16181c;  }.org { fill: #8a8c92; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 19px; }.repo { fill: #e8e4da; }.desc { fill: #8a8c92; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; }.num { fill: #b3b0a8; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.add { fill: #7fb88a; }.del { fill: #e2574c; }.merged { fill: #e8e4da; }.merged-t { fill: #16181c; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; letter-spacing: .06em; }.review { fill: none; stroke: #e8e4da; stroke-dasharray: 3 2; }.review-t { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; letter-spacing: .06em; }.rule { stroke: #e2574c; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.org { fill: #66686d; }.repo { fill: #17181a; }.desc { fill: #66686d; }.num { fill: #4c4d50; }.add { fill: #2f7a3e; }.del { fill: #b3332b; }.merged { fill: #17181a; }.merged-t { fill: #eeebe4; }.review { stroke: #17181a; }.review-t { fill: #17181a; }.rule { stroke: #b3332b; }}</style></defs>
+<rect width="760" height="66" rx="10" class="bg"/>
+<line x1="0.5" y1="14" x2="0.5" y2="52" class="rule" stroke-width="3"/>
+<text x="24" y="29" class="org">goldmansachs / <tspan class="repo">gs-quant</tspan></text>
+<text x="24" y="50" class="desc">Stopped one risk provider from failing another provider&#x27;s futures.</text>
+<rect x="669.8" y="15" width="68.2" height="18" rx="3" class="review"/>
+<text x="703.9" y="27.5" text-anchor="middle" class="review-t">IN REVIEW</text>
+<text x="738" y="51" text-anchor="end" class="num">★ 14.7k · #428 · <tspan class="add">+118</tspan> <tspan class="del">−7</tspan> ↗</text>
+</svg>

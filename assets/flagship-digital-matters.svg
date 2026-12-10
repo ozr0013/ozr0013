@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" width="380" height="260" role="img" aria-label="Digital Matters: Ask a century of Utah news. corpus ~9M newspaper records, index FAISS IVF + PQ, latency Sub-400 ms answers. research · u of utah.">
+<defs><style>.bg { fill: #16181c;  }.meta { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.acc { fill: #e2574c;  }.title { fill: #e8e4da; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 36px; }.dek { fill: #b3b0a8; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-style: italic; font-size: 17px; }.rule { stroke: #30333a; }.fl { fill: #8a8c92; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }.fv { fill: #e8e4da; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; }.link { fill: #e8e4da; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }@media (prefers-color-scheme: light) {.bg { fill: #eeebe4; }.meta { fill: #66686d; }.acc { fill: #b3332b; }.title { fill: #17181a; }.dek { fill: #4c4d50; }.rule { stroke: #d5d0c6; }.fl { fill: #66686d; }.fv { fill: #17181a; }.link { fill: #17181a; }}</style></defs>
+<rect width="380" height="260" rx="14" class="bg"/>
+<circle cx="27" cy="30" r="3" class="acc"/>
+<text x="37" y="34" class="meta">research · u of utah</text>
+<text x="356" y="34" text-anchor="end" class="meta">03</text>
+<text x="24" y="92" class="title">Digital Matters</text>
+<text x="24" y="120" class="dek">Ask a century of Utah news.</text>
+<line x1="24" y1="142" x2="356" y2="142" class="rule"/>
+<text x="24" y="170" class="fl">corpus</text><text x="96" y="170" class="fv">~9M newspaper records</text><text x="24" y="193" class="fl">index</text><text x="96" y="193" class="fv">FAISS IVF + PQ</text><text x="24" y="216" class="fl">latency</text><text x="96" y="216" class="fv">Sub-400 ms answers</text>
+<text x="356" y="240" text-anchor="end" class="link">github.com ↗</text>
+</svg>
