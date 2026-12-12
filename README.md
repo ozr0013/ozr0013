@@ -6,7 +6,7 @@
 
 <img src="assets/lede.svg" width="100%" alt="Full-stack engineer at MindsmithAI · CS Honors at the University of Utah &#x27;27 · researching web agents at the Kahlert School of Computing.">
 
-<img src="assets/head/01-activity.svg" width="100%" alt="Activity. 748 contributions · last 12 months">
+<img src="assets/head/01-activity.svg" width="100%" alt="Activity. 754 contributions · last 12 months">
 
 <img src="assets/contributions.svg" width="100%" alt="GitHub contribution calendar for the last year.">
 

@@ -5,5 +5,5 @@
 <text x="22" y="46" class="desc">a voice video editor that looks at your screen, runs ffmpeg, then checks.</text>
 <rect x="591.2" y="21" width="48.8" height="18" rx="3" class="chip"/><text x="615.6" y="33.5" text-anchor="middle" class="chip-t">ffmpeg</text><rect x="543.3" y="21" width="43" height="18" rx="3" class="chip"/><text x="564.7" y="33.5" text-anchor="middle" class="chip-t">Gemma</text>
 <text x="740" y="27" text-anchor="end" class="lang">Python</text>
-<text x="740" y="46" text-anchor="end" class="age">24 d ↗</text>
+<text x="740" y="46" text-anchor="end" class="age">25 d ↗</text>
 </svg>

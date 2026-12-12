@@ -35,22 +35,22 @@
 <text x="726" y="97" text-anchor="end" class="val">43%</text>
 <text x="400" y="125" class="lab">TypeScript</text>
 <path d="M532,116 H676 Q680,116 680,120 V122 Q680,126 676,126 H532 Z" class="track"/>
-<path d="M532,116 H594.4 Q598.4,116 598.4,120 V122 Q598.4,126 594.4,126 H532 Z" class="bar"><title>TypeScript: 19%</title></path>
+<path d="M532,116 H594 Q598,116 598,120 V122 Q598,126 594,126 H532 Z" class="bar"><title>TypeScript: 19%</title></path>
 <text x="726" y="125" text-anchor="end" class="val">19%</text>
 <text x="400" y="153" class="lab">HTML</text>
 <path d="M532,144 H676 Q680,144 680,148 V150 Q680,154 676,154 H532 Z" class="track"/>
-<path d="M532,144 H587.2 Q591.2,144 591.2,148 V150 Q591.2,154 587.2,154 H532 Z" class="bar"><title>HTML: 17%</title></path>
+<path d="M532,144 H586.8 Q590.8,144 590.8,148 V150 Q590.8,154 586.8,154 H532 Z" class="bar"><title>HTML: 17%</title></path>
 <text x="726" y="153" text-anchor="end" class="val">17%</text>
 <text x="400" y="181" class="lab">Kotlin</text>
 <path d="M532,172 H676 Q680,172 680,176 V178 Q680,182 676,182 H532 Z" class="track"/>
-<path d="M532,172 H552.3 Q556.3,172 556.3,176 V178 Q556.3,182 552.3,182 H532 Z" class="bar"><title>Kotlin: 7%</title></path>
+<path d="M532,172 H552.1 Q556.1,172 556.1,176 V178 Q556.1,182 552.1,182 H532 Z" class="bar"><title>Kotlin: 7%</title></path>
 <text x="726" y="181" text-anchor="end" class="val">7%</text>
 <text x="400" y="209" class="lab">Java</text>
 <path d="M532,200 H676 Q680,200 680,204 V206 Q680,210 676,210 H532 Z" class="track"/>
-<path d="M532,200 H546.2 Q550.2,200 550.2,204 V206 Q550.2,210 546.2,210 H532 Z" class="bar"><title>Java: 5%</title></path>
+<path d="M532,200 H546.1 Q550.1,200 550.1,204 V206 Q550.1,210 546.1,210 H532 Z" class="bar"><title>Java: 5%</title></path>
 <text x="726" y="209" text-anchor="end" class="val">5%</text>
 <text x="400" y="237" class="lab">Other</text>
 <path d="M532,228 H676 Q680,228 680,232 V234 Q680,238 676,238 H532 Z" class="track"/>
-<path d="M532,228 H555.6 Q559.6,228 559.6,232 V234 Q559.6,238 555.6,238 H532 Z" class="bar"><title>Other: 8%</title></path>
+<path d="M532,228 H555.4 Q559.4,228 559.4,232 V234 Q559.4,238 555.4,238 H532 Z" class="bar"><title>Other: 8%</title></path>
 <text x="726" y="237" text-anchor="end" class="val">8%</text>
 </svg>
