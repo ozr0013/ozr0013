@@ -6,7 +6,7 @@
 
 <img src="assets/lede.svg" width="100%" alt="Full-stack engineer at MindsmithAI · CS Honors at the University of Utah &#x27;27 · researching web agents at the Kahlert School of Computing.">
 
-<img src="assets/head/01-activity.svg" width="100%" alt="Activity. 771 contributions · last 12 months">
+<img src="assets/head/01-activity.svg" width="100%" alt="Activity. 772 contributions · last 12 months">
 
 <img src="assets/contributions.svg" width="100%" alt="GitHub contribution calendar for the last year.">
 
@@ -14,12 +14,11 @@
 
 <img src="assets/activity/mix.svg" width="100%" alt="Where the work went: commits by repo and languages by code size.">
 
-<img src="assets/head/02-open-source.svg" width="100%" alt="Open source. 2 merged · 2 in review · checked nightly">
+<img src="assets/head/02-open-source.svg" width="100%" alt="Open source. 2 merged · 1 in review · checked nightly">
 
 <a href="https://github.com/apple/coreai-models/pull/589"><img src="assets/oss/apple-coreai-models-589.svg" width="100%" alt="Merged pull request to apple/coreai-models (#589): Fixed ignored Qwen3 attention biases and Mistral sliding windows."></a><br>
 <a href="https://github.com/microsoft/hve-core/pull/3333"><img src="assets/oss/microsoft-hve-core-3333.svg" width="100%" alt="Merged pull request to microsoft/hve-core (#3333): Corrected the freshness-check skip behaviour in the contributor docs."></a><br>
 <a href="https://github.com/goldmansachs/gs-quant/pull/428"><img src="assets/oss/goldmansachs-gs-quant-428.svg" width="100%" alt="In Review pull request to goldmansachs/gs-quant (#428): Stopped one risk provider from failing another provider&#x27;s futures."></a><br>
-<a href="https://github.com/anthropics/terraform-provider-anthropic/pull/10"><img src="assets/oss/anthropics-terraform-provider-anthropic-10.svg" width="100%" alt="In Review pull request to anthropics/terraform-provider-anthropic (#10): workspace_id now selects the workspace for an unscoped key."></a><br>
 
 <img src="assets/head/03-flagships.svg" width="100%" alt="Flagships. 6 projects">
 
